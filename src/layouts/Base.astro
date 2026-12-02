@@ -1,0 +1,76 @@
+---
+import '../styles/site.css';
+import { SITE } from '../data/site';
+
+interface Props {
+  /** Page title; the homepage uses the site title as is. */
+  title?: string;
+  description?: string;
+}
+
+const { title, description = SITE.description } = Astro.props;
+const fullTitle = title ? `${title} — ${SITE.name}` : SITE.title;
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#11151d" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={SITE.image} />
+    <title>{fullTitle}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/assets/fonts/space-grotesk.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="alternate" type="application/atom+xml" title="Arjun Salyan’s writing" href="/feed.xml" />
+  </head>
+  <body class="home-dark">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <a class="wordmark" href="/" aria-label="Arjun Salyan home"
+        ><span class="brand-mark" aria-hidden="true">a<span>↗</span></span>arjun salyan<span class="brand-period">.</span></a
+      >
+      <button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">+</span></button>
+      <nav id="navigation" aria-label="Main navigation">
+        <a href="/contact/">Work with me</a>
+        <a href="/about/">About</a>
+        <a href="/blog/">Field notes</a>
+        <a class="nav-cta" href="/contact/">Let’s talk <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer wrap">
+      <a class="wordmark" href="/">arjun salyan<span class="brand-period">.</span></a>
+      <p>DevOps, platforms, and production.</p>
+      <div>
+        <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="/feed.xml">RSS ↗</a>
+      </div>
+      <span class="footer-year">© {year}</span>
+    </footer>
+    <script>
+      // Mobile menu: toggle, close on link click, close on Escape.
+      const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+      const nav = document.querySelector<HTMLElement>('#navigation');
+
+      const setOpen = (open: boolean) => {
+        toggle?.setAttribute('aria-expanded', String(open));
+        nav?.classList.toggle('is-open', open);
+      };
+
+      toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+      nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') setOpen(false);
+      });
+    </script>
+  </body>
+</html>

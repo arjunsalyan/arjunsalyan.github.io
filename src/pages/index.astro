@@ -1,0 +1,110 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { SERVICES, SKILLS } from '../data/site';
+---
+
+<Base>
+  <section class="launch wrap" aria-labelledby="launch-title">
+    <div class="launch-stage">
+      <div class="launch-type">
+        <div class="hero-identity">
+          <img src="/images/arjun_circle.png" alt="Arjun Salyan" width="72" height="72" fetchpriority="high" />
+          <div>
+            <p class="hero-name">I’m Arjun Salyan.</p>
+            <p class="hero-role">DevOps &amp; platform engineer</p>
+          </div>
+        </div>
+        <h1 id="launch-title">From first principles.<br /><span>To internet scale.</span></h1>
+        <p class="launch-intro">
+          I’ve built the applications and run the infrastructure behind them at internet scale. I bring that full-stack
+          experience to DevOps, platform engineering, and getting AI systems into production.
+        </p>
+        <a href="/contact/" class="launch-cta">Work with me <span aria-hidden="true">↗</span></a>
+      </div>
+      <!-- Animated infrastructure stack; hidden below 800px. -->
+      <div class="platform-art" aria-hidden="true">
+        <div class="art-grid"></div>
+        <div class="art-orbit orbit-a"></div>
+        <div class="art-orbit orbit-b"></div>
+        <div class="platform-stack">
+          <div class="stack-layer layer-top"><span>APPS + AGENTS</span><i></i></div>
+          <div class="stack-layer layer-middle"><span>PLATFORM</span><i></i></div>
+          <div class="stack-layer layer-bottom"><span>PRODUCTION</span><i></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="launch-bottom">
+      <a href="#skills">What I work with ↓</a>
+      <button class="motion-toggle" aria-pressed="false">Pause motion <span aria-hidden="true">Ⅱ</span></button>
+    </div>
+    <div class="hero-history">
+      <span>Currently at <strong>Wishlink</strong></span>
+      <span>Previously <strong>Meesho · MTX</strong></span>
+      <a href="/about/">More about me ↗</a>
+    </div>
+  </section>
+
+  <section id="skills" class="skills-section wrap" aria-labelledby="skills-title">
+    <div class="skills-heading">
+      <h2 id="skills-title">What I work on.</h2>
+    </div>
+    <div class="skills-list">
+      {
+        SKILLS.map((skill) => (
+          <article>
+            <h3>
+              <Icon name={skill.icon} />
+              {skill.title}
+            </h3>
+            <p>{skill.body}</p>
+            <p class="skill-tools">{skill.tools}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="services" class="next-step" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="next-heading">
+        <div><h2 id="services-title">How I can help.</h2></div>
+      </div>
+      <div class="offer-grid">
+        {
+          SERVICES.map((service) => (
+            <a class={`offer offer-${service.id}`} href={`/contact/?service=${service.id}`}>
+              <div class="offer-label">
+                <Icon name={service.icon} />
+                <span>{service.audience}</span>
+                <span class="offer-arrow" aria-hidden="true">↗</span>
+              </div>
+              <h3>{service.name}</h3>
+              <p>{service.pitch}</p>
+              <div class="offer-tags">
+                {service.tags.map((tag) => (
+                  <span>{tag}</span>
+                ))}
+              </div>
+              <div class="offer-bottom">
+                {service.cardCta} <span aria-hidden="true">→</span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Pause/resume the hero animation. Hidden entirely under prefers-reduced-motion.
+  const motionToggle = document.querySelector<HTMLButtonElement>('.motion-toggle');
+
+  motionToggle?.addEventListener('click', () => {
+    const paused = motionToggle.getAttribute('aria-pressed') !== 'true';
+    motionToggle.setAttribute('aria-pressed', String(paused));
+    motionToggle.textContent = paused ? 'Resume motion ↻' : 'Pause motion Ⅱ';
+    document.body.classList.toggle('motion-paused', paused);
+  });
+</script>

@@ -1,0 +1,23 @@
+---
+/** Line icons used for skill areas and services. */
+const paths = {
+  cloud: 'M7 18h11a4 4 0 0 0 1-7.87A7 7 0 0 0 5.1 9 4.5 4.5 0 0 0 1.5 13.5 4.5 4.5 0 0 0 7 18Z',
+  layers: 'm3 7 9-4 9 4-9 4-9-4Zm0 5 9 4 9-4M3 17l9 4 9-4',
+  pulse: 'M2 12h5l3-8 4 16 3-8h5',
+  code: 'm7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',
+  chip: 'M6 6h12v12H6z M9 1v5m6-5v5M9 18v5m6-5v5M1 9h5m-5 6h5m12-6h5m-5 6h5M10 10h4v4h-4z',
+  shield: 'm12 2 8 3v6c0 5-5 9-8 11-3-2-8-6-8-11V5l8-3Zm-4 9 3 3 5-6',
+  consultancy: 'M4 3h6v6H4z M14 15h6v6h-6z M14 3h6v6h-6z M7 9v9h7 M10 6h4',
+  mentorship: 'M8 15H5l-3 3V4h14v8 M10 12h12v9l-3-3h-9z M5 8h7',
+} as const;
+
+export type IconName = keyof typeof paths;
+
+interface Props {
+  name: IconName;
+}
+
+const { name } = Astro.props;
+---
+
+<svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={paths[name]}></path></svg>

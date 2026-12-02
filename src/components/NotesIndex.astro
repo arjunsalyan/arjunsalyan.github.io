@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import { postUrl, shortDate, type Post } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+  /** Shown in the eyebrow and page title on category pages. */
+  category?: string;
+  pagination?: { current: number; total: number; prev?: string; next?: string };
+}
+
+const { posts, category, pagination } = Astro.props;
+---
+
+<Base title={category ? `${category} — Field notes` : 'Field notes'}>
+  <section class="wrap interior notes-index">
+    <span class="eyebrow">ARJUN SALYAN / FIELD NOTES{category && ` / ${category.toUpperCase()}`}</span>
+    <h1>Notes from<br /><span class="serif-word">my work.</span></h1>
+    <p class="interior-intro">Some things I’ve built, problems I’ve worked through, and what I learned.</p>
+    <div class="post-list">
+      {
+        posts.map((post) => (
+          <a href={postUrl(post)} class="post-list-item">
+            <div class="note-meta">
+              <time datetime={post.date.toISOString()}>{shortDate(post.date)}</time>
+              <span>{post.data.categories.join(' / ')}</span>
+            </div>
+            <div class="note-summary">
+              <h2>{post.data.title}</h2>
+              <p>{post.data.excerpt}</p>
+              <span class="note-read">
+                Read field note <span aria-hidden="true">↗</span>
+              </span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+    {
+      pagination && pagination.total > 1 && (
+        <nav class="pagination" aria-label="Article pages">
+          {pagination.prev && (
+            <a class="text-link" href={pagination.prev}>
+              ← Previous
+            </a>
+          )}
+          <span>
+            Page {pagination.current} of {pagination.total}
+          </span>
+          {pagination.next && (
+            <a class="text-link" href={pagination.next}>
+              Next →
+            </a>
+          )}
+        </nav>
+      )
+    }
+  </section>
+</Base>

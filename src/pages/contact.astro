@@ -1,0 +1,150 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { SERVICES, SITE } from '../data/site';
+
+// Consultancy is selected by default; ?service=mentorship switches it on load (see script below).
+const defaultService = SERVICES[0].id;
+---
+
+<Base title="Let’s talk">
+  <section class="wrap interior contact-page">
+    <h1>What are you<br /><span class="serif-word">working on?</span></h1>
+    <p class="interior-intro">Choose the kind of help you’re looking for, then send me a message on LinkedIn.</p>
+
+    <h2 class="contact-step"><span>1</span> Choose your path</h2>
+    <div class="service-tabs" role="tablist" aria-label="Type of help">
+      {
+        SERVICES.map((service) => {
+          const selected = service.id === defaultService;
+          return (
+            <button
+              class="service-tab"
+              role="tab"
+              id={`tab-${service.id}`}
+              aria-controls={`panel-${service.id}`}
+              aria-selected={selected ? 'true' : 'false'}
+              tabindex={selected ? 0 : -1}
+              data-service={service.id}
+            >
+              <Icon name={service.icon} />
+              <span class="service-tab-copy">
+                <strong>{service.name}</strong>
+                <span class="service-audience">{service.audience}</span>
+                <span class="service-summary">{service.summary}</span>
+              </span>
+              <span class="selection-mark" aria-hidden="true">
+                ✓
+              </span>
+            </button>
+          );
+        })
+      }
+    </div>
+
+    {
+      SERVICES.map((service) => (
+        <section
+          class="service-panel"
+          role="tabpanel"
+          id={`panel-${service.id}`}
+          aria-labelledby={`tab-${service.id}`}
+          tabindex="0"
+          hidden={service.id !== defaultService}
+        >
+          <h2 class="contact-step">
+            <span>2</span> {service.stepTitle}
+          </h2>
+          <div class="service-detail">
+            <div class="service-context">
+              <h3>{service.promptTitle}</h3>
+              <p>{service.promptIntro}</p>
+              <ul>
+                {service.prompts.map((prompt) => (
+                  <li>{prompt}</li>
+                ))}
+              </ul>
+            </div>
+            <div class="message-card">
+              <h3>A message to get you started</h3>
+              <p class="message-template">{service.starterMessage}</p>
+              <button class="copy-button" data-copy={service.id}>
+                Copy message <span aria-hidden="true">⧉</span>
+              </button>
+              <p class="copy-status" role="status" aria-live="polite" />
+              <a class="button button-primary" href={SITE.linkedin} target="_blank" rel="noopener noreferrer">
+                {service.linkedinCta}
+                <span aria-hidden="true">↗</span>
+              </a>
+              <p class="message-help">Opens my profile. Paste the message and add your details, or write your own.</p>
+            </div>
+          </div>
+        </section>
+      ))
+    }
+  </section>
+</Base>
+
+<script>
+  type ServiceId = 'consultancy' | 'mentorship';
+
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[role="tab"][data-service]')];
+  const panels = [...document.querySelectorAll<HTMLElement>('.service-panel')];
+
+  const select = (service: string, updateUrl = false) => {
+    tabs.forEach((tab) => {
+      const active = tab.dataset.service === service;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+    });
+    panels.forEach((panel) => {
+      panel.hidden = panel.id !== `panel-${service}`;
+    });
+    document.querySelectorAll('.copy-status').forEach((status) => {
+      status.textContent = '';
+    });
+    if (updateUrl) {
+      const url = new URL(location.href);
+      url.searchParams.set('service', service);
+      history.replaceState(null, '', url);
+    }
+  };
+
+  const serviceFromUrl = (): ServiceId =>
+    new URLSearchParams(location.search).get('service') === 'mentorship' ? 'mentorship' : 'consultancy';
+
+  const syncWithUrl = () => select(serviceFromUrl());
+  syncWithUrl();
+  window.addEventListener('popstate', syncWithUrl);
+
+  // Tabs follow the WAI-ARIA pattern: arrow keys, Home and End move and select.
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => select(tab.dataset.service ?? 'consultancy', true));
+    tab.addEventListener('keydown', (event) => {
+      let next = index;
+      if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = tabs.length - 1;
+      else return;
+      event.preventDefault();
+      tabs[next].focus();
+      select(tabs[next].dataset.service ?? 'consultancy', true);
+    });
+  });
+
+  // Copy the starter message for the open panel.
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const panel = button.closest('.service-panel');
+      const message = panel?.querySelector('.message-template')?.textContent?.trim() ?? '';
+      const status = panel?.querySelector('.copy-status');
+      try {
+        await navigator.clipboard.writeText(message);
+        if (status) status.textContent = 'Copied. Add your details when you paste it into LinkedIn.';
+      } catch {
+        if (status) status.textContent = 'Select the text above and copy it, then paste it into LinkedIn.';
+      }
+    });
+  });
+</script>

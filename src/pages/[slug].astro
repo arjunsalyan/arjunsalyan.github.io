@@ -1,0 +1,36 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { getPosts, longDate } from '../lib/posts';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}) satisfies GetStaticPaths;
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Base title={post.data.title} description={post.data.excerpt}>
+  <article class="article-shell wrap">
+    <a href="/blog/" class="text-link">← All field notes</a>
+    <header class="article-heading">
+      <span class="eyebrow">{post.data.categories.join(' / ')} · {longDate(post.date)}</span>
+      <h1>{post.data.title}</h1>
+      <p class="article-deck">{post.data.excerpt}</p>
+      <div class="article-author">
+        <img src="/images/arjun_circle.png" alt="" width="40" height="40" />
+        <span>Written by Arjun Salyan</span>
+      </div>
+    </header>
+    <div class="prose reading-body">
+      <Content />
+    </div>
+    <div class="article-end">
+      <p>Have a problem you’re working through?</p>
+      <a href="/contact/" class="text-link">Send me a message ↗</a>
+    </div>
+  </article>
+</Base>

@@ -1,0 +1,19 @@
+---
+import type { GetStaticPaths } from 'astro';
+import NotesIndex from '../../components/NotesIndex.astro';
+import { getPosts } from '../../lib/posts';
+
+/** Keeps the old Jekyll category URLs (/category/GO/, /category/GSoC/ …) working. */
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  const categories = [...new Set(posts.flatMap((post) => post.data.categories))];
+  return categories.map((category) => ({
+    params: { category },
+    props: { category, posts: posts.filter((post) => post.data.categories.includes(category)) },
+  }));
+}) satisfies GetStaticPaths;
+
+const { category, posts } = Astro.props;
+---
+
+<NotesIndex posts={posts} category={category} />
