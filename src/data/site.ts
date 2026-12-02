@@ -2,9 +2,9 @@ import type { IconName } from '../components/Icon.astro';
 
 export const SITE = {
   name: 'Arjun Salyan',
-  title: 'Arjun Salyan — DevOps & platform engineering.',
+  title: 'Arjun Salyan — DevOps & platform consultancy and mentorship',
   description:
-    'Engineering mentorship and consultancy with Arjun Salyan. DevOps and platform engineering, backed by years of full-stack experience building and running internet-scale systems.',
+    'Arjun Salyan has built the apps and run the infrastructure under them at internet scale. DevOps and platform engineering consultancy for teams, mentorship for engineers.',
   image: '/images/ArjunSalyan.jpg',
   linkedin: 'https://www.linkedin.com/in/arjunsalyan/',
   github: 'https://github.com/arjunsalyan',
@@ -21,37 +21,37 @@ export const SKILLS: Skill[] = [
   {
     icon: 'cloud',
     title: 'Cloud & infrastructure',
-    body: 'Designing infrastructure, running Kubernetes, and working through networking, load balancing, and cloud costs.',
+    body: 'Designing infrastructure from scratch, running Kubernetes in production, and untangling the networking, load balancing and cloud bills that come with it.',
     tools: 'AWS · GCP · Kubernetes',
   },
   {
     icon: 'layers',
     title: 'Developer platforms',
-    body: 'Building CI/CD pipelines and internal tools that make it easier for teams to deploy and manage their services, including AI-assisted workflows.',
+    body: 'CI/CD pipelines and internal tools that make deploying a service boring, in the good way. AI-assisted workflows included, where they genuinely save time.',
     tools: 'CI/CD · Developer experience · Automation',
   },
   {
     icon: 'pulse',
     title: 'Production reliability & AIOps',
-    body: 'Making systems observable, handling incidents, and using AI to help investigate alerts and recurring problems.',
+    body: 'Making systems observable before they break, handling incidents when they do, and putting AI to work on the alerts and repeat offenders nobody enjoys digging through.',
     tools: 'Observability · SRE · AIOps',
   },
   {
     icon: 'code',
     title: 'Full-stack development',
-    body: 'Building web applications and APIs. That background helps me understand what application teams need from a platform.',
+    body: 'I built web applications and APIs before I ran the infrastructure under them. So I know what an application team needs from a platform, because I’ve been that team.',
     tools: 'Django · React · Express · System design',
   },
   {
     icon: 'chip',
     title: 'AI, agents & MLOps',
-    body: 'Working with databases, lakehouses, and ML infrastructure. Deploying models and agents with evaluation, monitoring, and reliable access to tools and data.',
+    body: 'Databases, lakehouses and ML infrastructure. Getting models and agents into production with evaluation, monitoring, and dependable access to the tools and data they need.',
     tools: 'Agents · MLOps · Model serving · Data platforms',
   },
   {
     icon: 'shield',
     title: 'Infrastructure security',
-    body: 'Working on zero-trust architecture, vulnerability management, and automating compliance checks, including permissions for AI agents.',
+    body: 'Zero-trust architecture, vulnerability management, and compliance checks that run themselves. That includes deciding what an AI agent is allowed to touch.',
     tools: 'Zero trust · Access control · Compliance',
   },
 ];
@@ -84,22 +84,22 @@ export const SERVICES: Service[] = [
     name: 'Consultancy',
     audience: 'For your team',
     pitch:
-      'Get help with infrastructure, unreliable deployments, or growing cloud bills. If you’re putting models or AI agents into production, we can work through the platform and operational decisions together.',
+      'Flaky deploys, a cloud bill growing faster than your traffic, a platform your developers work around. I’ve met these problems as the developer waiting on the pipeline and as the engineer running it, so we fix them where they actually start. Putting models or AI agents into production? Bring those decisions too.',
     tags: ['Platform & DevEx', 'Reliability & SRE', 'AI & MLOps'],
-    cardCta: 'Discuss your project',
-    summary: 'Help with your infrastructure, platform, or AI systems.',
-    stepTitle: 'Start a project conversation',
-    promptTitle: 'Tell me about your project.',
+    cardCta: 'Talk through your project',
+    summary: 'Your infrastructure, platform or AI systems, with someone who has run them in production.',
+    stepTitle: 'Start the conversation',
+    promptTitle: 'Three things worth telling me.',
     promptIntro:
-      'Share what your team is building and where you need help. We can discuss the scope and whether I’m a good fit.',
+      'The more specific you are, the more useful my first reply will be. We’ll work out the scope together, and I’ll say so plainly if I’m not the right fit.',
     prompts: [
-      'What’s your product and current stack?',
-      'What needs attention: reliability, cloud costs, your platform, or AI and agent infrastructure?',
-      'What would you like to achieve, and by when?',
+      'What you’re building, and the stack it runs on.',
+      'Where it hurts: reliability, cloud costs, your developer platform, or AI and agent infrastructure.',
+      'What “done” looks like, and when you need it.',
     ],
     starterMessage:
-      'Hi Arjun, I’m looking for consultancy for our team. We’re building [product] using [stack]. We need help with [problem or project], and our timeline is [timeframe]. Would you be open to discussing it?',
-    linkedinCta: 'Discuss consultancy on LinkedIn',
+      'Hi Arjun, I’m looking for consultancy for our team. We’re building [product] on [stack]. We’d like help with [problem or project], and we’re aiming for [timeframe]. Are you open to a conversation?',
+    linkedinCta: 'Message me on LinkedIn',
   },
   {
     id: 'mentorship',
@@ -107,21 +107,21 @@ export const SERVICES: Service[] = [
     name: 'Mentorship',
     audience: 'For you',
     pitch:
-      'Bring a project, a system design question, or a career decision. We can work through DevOps, platform engineering, or how to build and run AI systems, drawing on what I’ve learned in development and operations.',
+      'Bring a project, a system design question, or a career decision you keep going back and forth on. I taught myself to program and moved from full-stack development to running infrastructure at internet scale, so I can help with the path as well as the tech: DevOps, platform engineering, and how AI systems are built and run.',
     tags: ['DevOps & platforms', 'AI systems', 'Career direction'],
-    cardCta: 'Ask about mentorship',
-    summary: 'One-to-one help with learning, projects, and career decisions.',
-    stepTitle: 'Start a mentorship conversation',
-    promptTitle: 'Tell me what you’d like to work on.',
+    cardCta: 'Ask me about mentorship',
+    summary: 'One-to-one help with a project, a design question or a career decision, from someone who went from dev to ops.',
+    stepTitle: 'Start the conversation',
+    promptTitle: 'Three things worth telling me.',
     promptIntro:
-      'Bring a question or something you’re stuck on. We can discuss what kind of guidance would be useful for you.',
+      'Come with a real question or something you’re stuck on, even a half-formed one. It tells me what kind of guidance will actually help you.',
     prompts: [
-      'What’s your current role or experience?',
-      'What would you like help with: DevOps, system design, AI systems, or a career decision?',
-      'Do you have a project or a specific question in mind?',
+      'Where you are now: your role and experience so far.',
+      'What you want help with: DevOps, system design, AI systems, or a career decision.',
+      'The project or question on your mind, if there is one.',
     ],
     starterMessage:
-      'Hi Arjun, I’m interested in mentorship. I’m currently [role or experience], and I’d like help with [topic, project, or career question]. Could we discuss how to work together?',
-    linkedinCta: 'Ask about mentorship on LinkedIn',
+      'Hi Arjun, I’m interested in mentorship. I’m currently [role or experience], and I’d like help with [topic, project or career question]. The part I’m stuck on is [specific thing]. Could we talk about working together?',
+    linkedinCta: 'Message me on LinkedIn',
   },
 ];

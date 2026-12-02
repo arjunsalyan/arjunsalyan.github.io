@@ -7,12 +7,15 @@ import { SERVICES, SITE } from '../data/site';
 const defaultService = SERVICES[0].id;
 ---
 
-<Base title="Let’s talk">
+<Base
+  title="Let’s talk"
+  description="Start a consultancy or mentorship conversation with Arjun Salyan. Pick a path, copy the starter message and send it on LinkedIn."
+>
   <section class="wrap interior contact-page">
     <h1>What are you<br /><span class="serif-word">working on?</span></h1>
-    <p class="interior-intro">Choose the kind of help you’re looking for, then send me a message on LinkedIn.</p>
+    <p class="interior-intro">Pick a path, grab the starter message, and send it to me on LinkedIn. No forms, no pitch deck.</p>
 
-    <h2 class="contact-step"><span>1</span> Choose your path</h2>
+    <h2 class="contact-step"><span>1</span> Pick your path</h2>
     <div class="service-tabs" role="tablist" aria-label="Type of help">
       {
         SERVICES.map((service) => {
@@ -66,7 +69,7 @@ const defaultService = SERVICES[0].id;
               </ul>
             </div>
             <div class="message-card">
-              <h3>A message to get you started</h3>
+              <h3>A starter message, to skip the blank page</h3>
               <p class="message-template">{service.starterMessage}</p>
               <button class="copy-button" data-copy={service.id}>
                 Copy message <span aria-hidden="true">⧉</span>
@@ -76,7 +79,7 @@ const defaultService = SERVICES[0].id;
                 {service.linkedinCta}
                 <span aria-hidden="true">↗</span>
               </a>
-              <p class="message-help">Opens my profile. Paste the message and add your details, or write your own.</p>
+              <p class="message-help">Opens my LinkedIn profile. Paste the message and fill in the brackets, or ignore it and write your own.</p>
             </div>
           </div>
         </section>
@@ -141,9 +144,9 @@ const defaultService = SERVICES[0].id;
       const status = panel?.querySelector('.copy-status');
       try {
         await navigator.clipboard.writeText(message);
-        if (status) status.textContent = 'Copied. Add your details when you paste it into LinkedIn.';
+        if (status) status.textContent = 'Copied. Fill in the brackets when you paste it into LinkedIn.';
       } catch {
-        if (status) status.textContent = 'Select the text above and copy it, then paste it into LinkedIn.';
+        if (status) status.textContent = 'Couldn’t copy automatically. Select the text above and copy it by hand.';
       }
     });
   });
