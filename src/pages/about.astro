@@ -2,39 +2,50 @@
 import Base from '../layouts/Base.astro';
 ---
 
-<Base title="About">
+<Base
+  title="About"
+  description="Arjun Salyan is a DevOps and platform engineer at Wishlink, previously at Meesho and MTX Group. He started in full-stack development and now runs production infrastructure at internet scale."
+>
   <section class="wrap interior about-page">
     <div>
-      <h1>A bit <span class="serif-word">about me.</span></h1>
+      <h1>The longer <span class="serif-word">story.</span></h1>
       <div class="prose">
         <p>
-          I’m Arjun. I work on DevOps and platform engineering at Wishlink. Before that, I worked at Meesho and MTX Group.
+          I’m Arjun, a DevOps and platform engineer at Wishlink. Before that, I worked at Meesho and MTX Group.
         </p>
         <p>
-          I started with full-stack development: building web applications, freelancing, and contributing to open source.
-          Over time, I became just as interested in the infrastructure those applications needed.
+          I didn’t start in infrastructure. I started as a full-stack developer: building web applications with Django,
+          React and Express, freelancing, and contributing to open source. Along the way I got just as curious about
+          what happened to my code after I pushed it.
         </p>
         <p>
-          Since then, I’ve built infrastructure from scratch and worked on production systems at internet scale. Having
-          worked on the application side helps me understand why a deployment is frustrating, what a team needs from its
-          platform, and where an infrastructure problem might actually start.
+          So I followed it. Since then, I’ve built infrastructure from scratch and worked on production systems at
+          internet scale. Having sat on the application side, I know why a deployment is frustrating, what a team
+          really needs from its platform, and where an “infrastructure problem” actually starts.
         </p>
-        <h2>A few things about my background</h2>
+        <h2>The origin story, briefly</h2>
         <p>
-          I studied at IIT BHU and taught myself programming. I contributed to MacPorts through Google Summer of Code in
-          both 2019 and 2020. You can read about that work in my field notes.
+          I studied at IIT BHU and taught myself to program. Through Google Summer of Code, I built the MacPorts web app
+          at <a href="https://ports.macports.org">ports.macports.org</a> from scratch in 2019, then came back in 2020 to
+          add advanced search, a REST API and faster queries. Both reports are in my <a href="/blog/">field notes</a>.
         </p>
         <p>
-          I now spend most of my time on cloud infrastructure, developer platforms, and production reliability. That
-          includes MLOps for deploying and monitoring models, agent infrastructure, and AIOps for investigating
-          operational problems. I also offer consultancy for teams and mentorship for engineers. If you’re working
-          through something in these areas, I’d be happy to talk.
+          These days I spend most of my time on cloud infrastructure, developer platforms and production reliability.
+          That includes MLOps for deploying and monitoring models, infrastructure for agents, and AIOps for investigating
+          operational problems.
+        </p>
+        <h2>Why work with me</h2>
+        <p>
+          I offer consultancy for teams and mentorship for individual engineers. Teams get someone who understands both
+          the application and what it runs on, so the fix lands in the right place. Engineers get someone who made the
+          move from writing features to running production, and still remembers which parts were confusing. If either
+          sounds useful, I’d be happy to talk.
         </p>
       </div>
       <a href="/contact/" class="button button-primary">Work with me <span>↗</span></a>
     </div>
     <div class="about-portrait">
-      <img src="/images/ArjunSalyan.jpg" alt="Arjun Salyan" width="600" height="600" />
+      <img src="/images/ArjunSalyan.jpg" alt="Arjun Salyan standing outdoors in a navy blazer, wearing an event lanyard" width="600" height="600" />
     </div>
   </section>
 </Base>
